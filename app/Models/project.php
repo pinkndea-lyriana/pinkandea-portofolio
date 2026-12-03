@@ -9,5 +9,13 @@ class project extends Model
 {
     use HasFactory;
 
-    protected $guarded = [];
+    protected $fillable = [
+        'title',
+        'category',
+        'description',
+        'tech_stack',
+        'github_link',
+        'image',
+        'report_file',
+    ];
 }
