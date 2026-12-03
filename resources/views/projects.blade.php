@@ -99,8 +99,9 @@
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium mb-1">File Laporan PDF (Opsional, Maks 5MB)</label>
-                    <input type="file" name="report_file" accept=".pdf"
+                    <label class="block text-sm font-medium mb-1">File Dokumen / Presentasi (PDF, Word, PPT, Excel, ZIP - Maks 20MB)</label>
+                    <input type="file" name="report_file"
+                        accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.zip,.rar"
                         class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 dark:file:bg-emerald-900/40 dark:file:text-emerald-300">
                 </div>
 
@@ -152,11 +153,14 @@
                         </button>
 
                         @if($item->report_file)
-                            <a href="{{ asset('storage/' . $item->report_file) }}" target="_blank"
-                                class="px-3 py-1.5 text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 rounded-lg hover:bg-emerald-600 hover:text-white transition">
-                                PDF
-                            </a>
-                        @endif
+                          @php
+                              $ext = strtoupper(pathinfo($item->report_file, PATHINFO_EXTENSION));
+                          @endphp
+                          <a href="{{ asset('storage/' . $item->report_file) }}" target="_blank"
+                              class="px-3 py-1.5 text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 rounded-lg hover:bg-emerald-600 hover:text-white transition">
+                              {{ $ext ?: 'File' }}
+                          </a>
+                      @endif
                     </div>
 
                     @if(auth()->check() && auth()->user()->role === 'admin')
@@ -193,9 +197,9 @@
             <div class="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 dark:border-gray-800">
                 <div class="flex gap-2">
                     <a id="modalPdfBtn" href="#" target="_blank"
-                        class="hidden px-4 py-2 text-xs font-semibold bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition">
-                        Buka Laporan (PDF)
-                    </a>
+                      class="hidden px-4 py-2 text-xs font-semibold bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition">
+                      Buka / Unduh Lampiran
+                  </a>
                     <a id="modalGithubBtn" href="#" target="_blank"
                         class="hidden px-4 py-2 text-xs font-semibold bg-gray-800 text-white dark:bg-gray-700 rounded-xl hover:bg-gray-900 transition">
                         Lihat Repository
