@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') - Portfolio & Project Archive</title>
@@ -79,7 +80,19 @@
             btn.textContent = isDark ? 'Light Mode' : 'Dark Mode';
         });
     </script>
+    <script>
+    (function() {
+        const mode = localStorage.getItem('pref_theme_mode') || 'light';
+        const isDark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (isDark) document.documentElement.classList.add('dark');
+        const accent = localStorage.getItem('pref_accent_color');
+        if (accent) document.documentElement.style.setProperty('--accent-color', accent);
+    })();
+    </script>
 
     @stack('scripts')
+</body>
+@include('partials.appearance-drawer')
+@stack('scripts')
 </body>
 </html>

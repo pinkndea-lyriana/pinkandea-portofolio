@@ -164,6 +164,21 @@
                     </div>
 
                     @if(auth()->check() && auth()->user()->role === 'admin')
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Screenshot / Thumbnail (JPG/PNG/WEBP, Maks 5MB) *</label>
+                        <input type="file" name="image" id="imageInput" accept="image/*" required
+                             class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-900/40 dark:file:text-blue-300">
+                    <div id="previewContainer" class="hidden mt-3">
+                     <img id="imagePreview" class="h-32 rounded-xl object-cover border border-gray-300 dark:border-gray-700">
+                    </div>
+                </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1">File Dokumen / Presentasi (PDF, Word, PPT, Excel, ZIP - Maks 25MB)</label>
+                            <input type="file" name="report_file" id="reportFileInput"
+                                accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.zip,.rar,.sql,.json"
+                                class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 dark:file:bg-emerald-900/40 dark:file:text-emerald-300">
+                        </div>
                         <form action="{{ route('projects.destroy', $item->id) }}" method="POST"
                             onsubmit="return confirm('Yakin ingin menghapus project beserta file lampirannya?')">
                             @csrf
@@ -217,21 +232,41 @@
 
 @push('scripts')
 <script>
-    // 1. Live Image Preview
-    const imageInput = document.getElementById('imageInput');
-    if (imageInput) {
-        imageInput.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    document.getElementById('imagePreview').src = event.target.result;
-                    document.getElementById('previewContainer').classList.remove('hidden');
-                };
-                reader.readAsDataURL(file);
-            }
-        });
-    }
+    // 1. Validasi Ukuran File Instan & Live Image Preview
+ const imageInput = document.getElementById('imageInput');
+ if (imageInput) {
+     imageInput.addEventListener('change', function(e) {
+         const file = e.target.files[0];
+         if (!file) return;
+
+         if (file.size > 5 * 1024 * 1024) {
+             alert('Ukuran gambar melebihi 5 MB! Silakan pilih atau kompres gambar terlebih dahulu.');
+             this.value = '';
+             document.getElementById('previewContainer').classList.add('hidden');
+             return;
+         }
+
+         const reader = new FileReader();
+         reader.onload = function(event) {
+             document.getElementById('imagePreview').src = event.target.result;
+             document.getElementById('previewContainer').classList.remove('hidden');
+         };
+         reader.readAsDataURL(file);
+     });
+ }
+
+ const reportFileInput = document.getElementById('reportFileInput');
+ if (reportFileInput) {
+     reportFileInput.addEventListener('change', function(e) {
+         const file = e.target.files[0];
+         if (!file) return;
+
+         if (file.size > 25 * 1024 * 1024) {
+             alert('Ukuran dokumen melebihi 25 MB! Silakan perkecil ukuran file atau simpan source code besar di GitHub.');
+             this.value = '';
+         }
+     });
+ }
 
     // 2. Kombinasi Live Search + Filter Kategori
     let activeCategory = 'all';
