@@ -51,29 +51,25 @@
                 </button>
             </div>
 
-            {{-- Kartu Instagram --}}
-            <a href="https://www.instagram.com/lyriana.dee" target="_blank" rel="noopener noreferrer"
-                class="block bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-5 rounded-2xl shadow-sm hover:border-blue-500 transition group">
-                <div class="flex items-center justify-between gap-4">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                                <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
-                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
-                            </svg>
-                        </div>
-                        <div>
-                            <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">Instagram</span>
-                            <p class="text-sm md:text-base font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400">
-                                @lyriana.dee
-                            </p>
-                            <span class="text-[11px] text-gray-500 dark:text-gray-400">Terhubung langsung ke profil Instagram</span>
-                        </div>
+            {{-- KARTU LINKEDIN --}}
+            <a href="https://www.linkedin.com/in/username-linkedin-kamu" target="_blank" rel="noopener noreferrer"
+                class="group bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-6 rounded-2xl shadow-sm hover:-translate-y-1 hover:border-blue-500 transition-all duration-200 flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-base font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+                            LinkedIn
+                        </h3>
+                        <span class="text-xs font-semibold text-blue-600 dark:text-blue-400">Kunjungi →</span>
                     </div>
-                    <span class="text-xs font-semibold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform">
-                        Buka →
-                    </span>
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Pinkan Dea Sastri Yuliana</p>
+                    <p class="text-xs text-gray-600 dark:text-gray-300 mt-2">
+                        Terhubung untuk peluang magang, kolaborasi proyek web, maupun jaringan profesional.
+                    </p>
                 </div>
             </a>
 

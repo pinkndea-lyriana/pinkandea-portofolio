@@ -31,8 +31,7 @@ class PageController extends Controller
 
     public function skills()
     {
-        $skills = skill::all();
-        return view('skills', compact('skills'));
+        return view('skills');
     }
 
     public function contact()
@@ -44,21 +43,21 @@ class PageController extends Controller
     public function storeProject(Request $request)
     {
         $request->validate([
-            'title'       => 'required|string|max:255',
-            'category'    => 'required|string|max:100',
-            'description' => 'nullable|string',
-            'tech_stack'  => 'nullable|string|max:255',
-            'github_link' => 'nullable|url|max:255',
-            'image'       => 'required|image|mimes:jpeg,png,jpg,webp|max:5120',
-            'report_file' => 'nullable|file|mimes:pdf,doc,docx,ppt,pptx,xls,xlsx,txt,csv,zip,rar,sql,json|max:25600',
-        ], [
-            'image.required'    => 'Screenshot atau thumbnail project wajib diunggah.',
-            'image.image'       => 'File thumbnail harus berupa gambar.',
-            'image.mimes'       => 'Format gambar hanya boleh JPG, PNG, atau WEBP.',
-            'image.max'         => 'Ukuran gambar terlalu besar (maksimal 5 MB).',
-            'report_file.mimes' => 'Format file tidak didukung. Gunakan PDF, Word, PPT, Excel, ZIP, atau SQL.',
-            'report_file.max'   => 'Ukuran dokumen terlalu besar (maksimal 25 MB).',
-        ]);
+         'title'       => 'required|string|max:255',
+         'category'    => 'required|string|max:100',
+         'description' => 'nullable|string',
+         'tech_stack'  => 'nullable|string|max:255',
+         'github_link' => 'nullable|url|max:255',
+         'image'       => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+         'report_file' => 'nullable|file|mimes:pdf,doc,docx,ppt,pptx,xls,xlsx,txt,csv,zip,rar|max:10240',
+     ], [
+         'image.required'    => 'Screenshot atau thumbnail project wajib diunggah.',
+         'image.image'       => 'File thumbnail harus berupa gambar.',
+         'image.mimes'       => 'Format gambar hanya boleh JPG, PNG, atau WEBP.',
+         'image.max'         => 'Ukuran gambar terlalu besar (maksimal 2 MB).',
+         'report_file.mimes' => 'Format file tidak didukung. Gunakan PDF, Word, PPT, Excel, atau ZIP.',
+         'report_file.max'   => 'Ukuran dokumen terlalu besar (maksimal 10 MB).',
+     ]);
 
         $imagePath = $request->file('image')->store('projects/images', 'public');
 

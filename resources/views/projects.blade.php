@@ -90,20 +90,20 @@
                 </div>
 
                 <div>
-                    <label class="block text-sm font-medium mb-1">Screenshot / Thumbnail (JPG/PNG, Maks 2MB) *</label>
-                    <input type="file" name="image" id="imageInput" accept="image/*" required
-                        class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-900/40 dark:file:text-blue-300">
-                    <div id="previewContainer" class="hidden mt-3">
-                        <img id="imagePreview" class="h-32 rounded-xl object-cover border border-gray-300 dark:border-gray-700">
-                    </div>
-                </div>
+                 <label class="block text-sm font-medium mb-1">Screenshot / Thumbnail (JPG/PNG/WEBP, Maks 2MB) *</label>
+                 <input type="file" name="image" id="imageInput" accept="image/*" required
+                     class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-900/40 dark:file:text-blue-300">
+                 <div id="previewContainer" class="hidden mt-3">
+                     <img id="imagePreview" class="h-32 rounded-xl object-cover border border-gray-300 dark:border-gray-700">
+                 </div>
+             </div>
 
-                <div>
-                    <label class="block text-sm font-medium mb-1">File Dokumen / Presentasi (PDF, Word, PPT, Excel, ZIP - Maks 20MB)</label>
-                    <input type="file" name="report_file"
-                        accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.zip,.rar"
-                        class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 dark:file:bg-emerald-900/40 dark:file:text-emerald-300">
-                </div>
+             <div>
+                 <label class="block text-sm font-medium mb-1">File Dokumen / Presentasi (PDF, Word, PPT, Excel - Maks 10MB)</label>
+                 <input type="file" name="report_file" id="reportFileInput"
+                     accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv"
+                     class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 dark:file:bg-emerald-900/40 dark:file:text-emerald-300">
+             </div>
 
                 <div class="md:col-span-2">
                     <button type="submit"
@@ -153,32 +153,17 @@
                         </button>
 
                         @if($item->report_file)
-                          @php
-                              $ext = strtoupper(pathinfo($item->report_file, PATHINFO_EXTENSION));
-                          @endphp
-                          <a href="{{ asset('storage/' . $item->report_file) }}" target="_blank"
-                              class="px-3 py-1.5 text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 rounded-lg hover:bg-emerald-600 hover:text-white transition">
-                              {{ $ext ?: 'File' }}
-                          </a>
-                      @endif
+                            @php
+                                $ext = strtoupper(pathinfo($item->report_file, PATHINFO_EXTENSION));
+                            @endphp
+                            <a href="{{ asset('storage/' . $item->report_file) }}" target="_blank"
+                                class="px-3 py-1.5 text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300 rounded-lg hover:bg-emerald-600 hover:text-white transition">
+                                {{ $ext ?: 'File' }}
+                            </a>
+                        @endif
                     </div>
 
                     @if(auth()->check() && auth()->user()->role === 'admin')
-                    <div>
-                        <label class="block text-sm font-medium mb-1">Screenshot / Thumbnail (JPG/PNG/WEBP, Maks 5MB) *</label>
-                        <input type="file" name="image" id="imageInput" accept="image/*" required
-                             class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-900/40 dark:file:text-blue-300">
-                    <div id="previewContainer" class="hidden mt-3">
-                     <img id="imagePreview" class="h-32 rounded-xl object-cover border border-gray-300 dark:border-gray-700">
-                    </div>
-                </div>
-
-                        <div>
-                            <label class="block text-sm font-medium mb-1">File Dokumen / Presentasi (PDF, Word, PPT, Excel, ZIP - Maks 25MB)</label>
-                            <input type="file" name="report_file" id="reportFileInput"
-                                accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.csv,.zip,.rar,.sql,.json"
-                                class="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 dark:file:bg-emerald-900/40 dark:file:text-emerald-300">
-                        </div>
                         <form action="{{ route('projects.destroy', $item->id) }}" method="POST"
                             onsubmit="return confirm('Yakin ingin menghapus project beserta file lampirannya?')">
                             @csrf
@@ -212,9 +197,9 @@
             <div class="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 dark:border-gray-800">
                 <div class="flex gap-2">
                     <a id="modalPdfBtn" href="#" target="_blank"
-                      class="hidden px-4 py-2 text-xs font-semibold bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition">
-                      Buka / Unduh Lampiran
-                  </a>
+                        class="hidden px-4 py-2 text-xs font-semibold bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 transition">
+                        Buka / Unduh Lampiran
+                    </a>
                     <a id="modalGithubBtn" href="#" target="_blank"
                         class="hidden px-4 py-2 text-xs font-semibold bg-gray-800 text-white dark:bg-gray-700 rounded-xl hover:bg-gray-900 transition">
                         Lihat Repository
@@ -233,40 +218,40 @@
 @push('scripts')
 <script>
     // 1. Validasi Ukuran File Instan & Live Image Preview
- const imageInput = document.getElementById('imageInput');
- if (imageInput) {
-     imageInput.addEventListener('change', function(e) {
-         const file = e.target.files[0];
-         if (!file) return;
+    const imageInput = document.getElementById('imageInput');
+    if (imageInput) {
+        imageInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
 
-         if (file.size > 5 * 1024 * 1024) {
-             alert('Ukuran gambar melebihi 5 MB! Silakan pilih atau kompres gambar terlebih dahulu.');
+            if (file.size > 2 * 1024 * 1024) {
+             alert('Ukuran gambar melebihi 2 MB! Silakan kompres gambar terlebih dahulu.');
              this.value = '';
              document.getElementById('previewContainer').classList.add('hidden');
              return;
-         }
+            }
 
-         const reader = new FileReader();
-         reader.onload = function(event) {
-             document.getElementById('imagePreview').src = event.target.result;
-             document.getElementById('previewContainer').classList.remove('hidden');
-         };
-         reader.readAsDataURL(file);
-     });
- }
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                document.getElementById('imagePreview').src = event.target.result;
+                document.getElementById('previewContainer').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+    }
 
- const reportFileInput = document.getElementById('reportFileInput');
- if (reportFileInput) {
-     reportFileInput.addEventListener('change', function(e) {
-         const file = e.target.files[0];
-         if (!file) return;
+    const reportFileInput = document.getElementById('reportFileInput');
+    if (reportFileInput) {
+        reportFileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
 
-         if (file.size > 25 * 1024 * 1024) {
-             alert('Ukuran dokumen melebihi 25 MB! Silakan perkecil ukuran file atau simpan source code besar di GitHub.');
+            if (file.size > 10 * 1024 * 1024) {
+             alert('Ukuran dokumen melebihi 10 MB! Simpan file besar di GitHub dan unggah ringkasannya saja.');
              this.value = '';
-         }
-     });
- }
+            }
+        });
+    }
 
     // 2. Kombinasi Live Search + Filter Kategori
     let activeCategory = 'all';

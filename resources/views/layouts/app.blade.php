@@ -18,7 +18,7 @@
     <nav class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-gray-900/85 border-b border-gray-200 dark:border-gray-800">
         <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="font-bold text-xl tracking-tight text-blue-600 dark:text-blue-400">
-                Pinkan<span class="text-gray-800 dark:text-white">.dev</span>
+                RupaKala<span class="text-gray-800 dark:text-white">.dev</span>
             </a>
 
             <div class="flex flex-wrap items-center gap-5 text-sm font-medium">
