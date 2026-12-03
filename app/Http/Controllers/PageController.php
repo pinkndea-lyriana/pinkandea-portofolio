@@ -49,8 +49,8 @@ class PageController extends Controller
             'description' => 'nullable|string',
             'tech_stack'  => 'nullable|string|max:255',
             'github_link' => 'nullable|url|max:255',
-            'image'       => 'required|image|mimes:jpeg,png,jpg|max:2048',
-            'report_file' => 'nullable|mimes:pdf|max:5120', // Maks 5MB untuk PDF laporan
+            'image'       => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
+            'report_file' => 'nullable|file|mimes:pdf,doc,docx,ppt,pptx,xls,xlsx,txt,csv,zip,rar|max:20480', // Maks 20MB
         ]);
 
         $imagePath = $request->file('image')->store('projects/images', 'public');
@@ -63,7 +63,7 @@ class PageController extends Controller
         project::create([
             'title'       => $request->title,
             'category'    => $request->category,
-            'description' => $request->description,
+            'description' => $request->description ?? 'Tidak ada deskripsi tambahan.',
             'tech_stack'  => $request->tech_stack,
             'github_link' => $request->github_link,
             'image'       => $imagePath,
